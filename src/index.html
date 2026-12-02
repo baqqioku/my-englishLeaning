@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>超频语境 - 3153分级词汇</title>
 <style>
-:root{--bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#252540;--card:#1e1e35;--border:#2d2d50;--text:#e8e8f0;--text2:#a0a0b8;--accent:#6c63ff;--accent2:#ff6584;--success:#4ecdc4;--warning:#ffe66d;--star5:#ff6b6b;--star4:#ffa726;--star3:#66bb6a;--shadow:0 8px 32px rgba(0,0,0,.3)}
+:root{--bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#252540;--card:#1e1e35;--border:#2d2d50;--text:#e8e8f0;--text2:#a0a0b8;--accent:#6c63ff;--accent2:#ff6584;--success:#4ecdc4;--warning:#ffe66d;--star5:#ff6b6b;--star4:#ffa726;--star3:#66bb6a;--starp:#4ecdc4;--shadow:0 8px 32px rgba(0,0,0,.3)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
 .header{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
@@ -20,7 +20,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
 .container{max-width:900px;margin:0 auto;padding:24px}
 .page{display:none}.page.active{display:block}
-.level-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.level-selector{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
 .level-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:all .3s;text-align:center}
 .level-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .level-card.selected{border-color:var(--accent);box-shadow:0 0 20px rgba(108,99,255,.2)}
@@ -43,9 +43,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .study-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--success));border-radius:3px;transition:width .3s}
 .word-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center;position:relative;overflow:hidden}
 .word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0}
-.word-card.lv5::before{background:var(--star5)}.word-card.lv4::before{background:var(--star4)}.word-card.lv3::before{background:var(--star3)}
+.word-card.lv5::before{background:var(--star5)}.word-card.lv4::before{background:var(--star4)}.word-card.lv3::before{background:var(--star3)}.word-card.lvp::before{background:var(--starp)}
 .word-level-tag{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600;margin-bottom:16px}
-.word-level-tag.lv5{background:rgba(255,107,107,.15);color:var(--star5)}.word-level-tag.lv4{background:rgba(255,167,38,.15);color:var(--star4)}.word-level-tag.lv3{background:rgba(102,187,106,.15);color:var(--star3)}
+.word-level-tag.lv5{background:rgba(255,107,107,.15);color:var(--star5)}.word-level-tag.lv4{background:rgba(255,167,38,.15);color:var(--star4)}.word-level-tag.lv3{background:rgba(102,187,106,.15);color:var(--star3)}.word-level-tag.lvp{background:rgba(78,205,196,.15);color:var(--starp)}
 .word-text{font-size:48px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
 .word-phonetic{font-size:18px;color:var(--text2);margin-bottom:16px;font-family:'Lucida Console',monospace}
 .word-pos{display:inline-block;padding:3px 10px;background:var(--bg3);border-radius:8px;font-size:13px;color:var(--accent);margin-bottom:20px}
@@ -117,6 +117,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .back-btn:hover{border-color:var(--accent);color:var(--accent)}
 .keyboard-hint{text-align:center;margin-top:12px;font-size:12px;color:var(--text2)}
 .kbd{display:inline-block;padding:2px 6px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:monospace}
+@media(max-width:1000px){.level-selector{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.header{padding:12px 16px}.header-title{font-size:18px}.container{padding:16px}.word-text{font-size:36px}.word-meaning{font-size:18px}.level-selector{grid-template-columns:1fr}.review-item{flex-wrap:wrap}.study-actions{flex-wrap:wrap}}
 
 /* ===== Browse Card Mode (single card) ===== */
@@ -136,9 +137,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .bc-nav-btn:disabled{opacity:.3;cursor:default}
 .bc-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px 36px;position:relative;overflow:hidden;flex:1;max-width:560px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .bc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0}
-.bc-card.lv5::before{background:var(--star5)}.bc-card.lv4::before{background:var(--star4)}.bc-card.lv3::before{background:var(--star3)}
+.bc-card.lv5::before{background:var(--star5)}.bc-card.lv4::before{background:var(--star4)}.bc-card.lv3::before{background:var(--star3)}.bc-card.lvp::before{background:var(--starp)}
 .bc-level-tag{position:absolute;top:14px;left:18px;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600}
-.bc-level-tag.lv5{background:rgba(255,107,107,.15);color:var(--star5)}.bc-level-tag.lv4{background:rgba(255,167,38,.15);color:var(--star4)}.bc-level-tag.lv3{background:rgba(102,187,106,.15);color:var(--star3)}
+.bc-level-tag.lv5{background:rgba(255,107,107,.15);color:var(--star5)}.bc-level-tag.lv4{background:rgba(255,167,38,.15);color:var(--star4)}.bc-level-tag.lv3{background:rgba(102,187,106,.15);color:var(--star3)}.bc-level-tag.lvp{background:rgba(78,205,196,.15);color:var(--starp)}
 .bc-speak-btn{position:absolute;top:14px;right:16px;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.25);border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .bc-speak-btn:hover{background:var(--accent);border-color:var(--accent)}
 .bc-speak-btn svg{width:16px;height:16px;fill:var(--text2)}
@@ -150,6 +151,44 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .bc-hint{text-align:center;margin-top:16px;font-size:12px;color:var(--text2)}
 .bc-back-btn{margin-bottom:16px}
 .card-empty{text-align:center;padding:60px 20px;color:var(--text2)}
+/* ===== List browse mode ===== */
+.bc-list-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bc-list-toolbar .dict-search{flex:1;min-width:180px;margin-bottom:0;padding:12px 16px;font-size:14px}
+.bc-list-stat{font-size:13px;color:var(--text2);white-space:nowrap}
+.bc-list-stat strong{color:var(--accent)}
+.bc-list-summary{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--text2)}
+.bc-list-summary b{color:var(--text)}
+.bc-list-head,.bc-list-row{display:grid;grid-template-columns:44px 64px minmax(110px,1.1fr) minmax(110px,1.2fr) minmax(120px,2fr) 96px;gap:10px;align-items:center}
+.bc-list-head{padding:8px 14px;font-size:12px;color:var(--text2);font-weight:600;border-bottom:1px solid var(--border)}
+.bc-list-head>span:first-child{text-align:center}
+.bc-list-body{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:62vh;overflow-y:auto;padding-right:4px}
+.bc-list-body::-webkit-scrollbar{width:8px}
+.bc-list-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.bc-list-row{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:10px;padding:10px 14px;transition:all .15s}
+.bc-list-row:hover{background:var(--bg3);border-color:var(--accent)}
+.bc-list-row.lv5{border-left-color:var(--star5)}.bc-list-row.lv4{border-left-color:var(--star4)}.bc-list-row.lv3{border-left-color:var(--star3)}.bc-list-row.lvp{border-left-color:var(--starp)}
+.bc-li-idx{text-align:center;font-size:12px;color:var(--text2);font-variant-numeric:tabular-nums}
+.bc-li-lv{font-size:11px;font-weight:600;padding:3px 8px;border-radius:8px;text-align:center;white-space:nowrap}
+.bc-li-lv.lv5{background:rgba(255,107,107,.15);color:var(--star5)}.bc-li-lv.lv4{background:rgba(255,167,38,.15);color:var(--star4)}.bc-li-lv.lv3{background:rgba(102,187,106,.15);color:var(--star3)}.bc-li-lv.lvp{background:rgba(78,205,196,.15);color:var(--starp)}
+.bc-li-word{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-li-phonetic{font-size:12px;color:var(--text2);font-family:'Lucida Console',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-li-phonetic em{font-style:normal;color:var(--accent);font-size:11px;margin-right:4px}
+.bc-li-meaning{font-size:13px;color:var(--text);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-li-actions{display:flex;gap:6px;justify-content:flex-end}
+.bc-li-btn{width:30px;height:30px;border:1px solid var(--border);background:var(--bg3);border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.bc-li-btn:hover{border-color:var(--accent);background:var(--accent)}
+.bc-li-btn svg{width:14px;height:14px;fill:var(--text2)}
+.bc-li-btn:hover svg{fill:#fff}
+.bc-li-btn.mark-ok.on{background:rgba(78,205,196,.2);border-color:var(--success)}.bc-li-btn.mark-ok.on svg{fill:var(--success)}
+.bc-li-btn.mark-no.on{background:rgba(255,101,132,.2);border-color:var(--accent2)}.bc-li-btn.mark-no.on svg{fill:var(--accent2)}
+.bc-list-empty{text-align:center;color:var(--text2);padding:50px 20px}
+@media(max-width:640px){
+  .bc-list-head,.bc-list-row{grid-template-columns:30px 52px 1fr 76px;gap:6px;padding-left:10px;padding-right:10px}
+  .bc-list-head>span:nth-child(3),.bc-list-head>span:nth-child(4),.bc-list-head>span:nth-child(5),
+  .bc-li-phonetic,.bc-li-meaning{display:none}
+  .bc-li-word{font-size:14px}
+  .bc-li-btn{width:28px;height:28px}
+}
 </style>
 </head>
 <body>
@@ -193,6 +232,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       <div class="level-name">三星词汇</div>
       <div class="level-count" id="count3">1435 词 · 常用</div>
       <div class="level-progress"><div class="level-progress-bar" style="width:0%;background:var(--star3)" id="prog3"></div></div>
+    </div>
+    <div class="level-card" data-level="程序员" onclick="selectLevel(this)">
+      <div class="level-stars" style="color:var(--starp)">&#128187;</div>
+      <div class="level-name">程序员英语</div>
+      <div class="level-count" id="countp">289 词 · 面试/项目管理</div>
+      <div class="level-progress"><div class="level-progress-bar" style="width:0%;background:var(--starp)" id="progp"></div></div>
     </div>
   </div>
   <div class="count-section">
@@ -253,11 +298,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <!-- Setup Panel -->
   <div id="bcSetupPanel">
     <div class="card-setup-panel">
+      <h3>浏览模式</h3>
+      <div class="card-setup-row" id="bcModeRow">
+        <div class="card-setup-opt selected" data-mode="card">🃏 单卡翻页</div>
+        <div class="card-setup-opt" data-mode="list">📋 列表浏览</div>
+      </div>
+    </div>
+    <div class="card-setup-panel">
       <h3>选择词汇等级</h3>
       <div class="card-setup-row" id="bcLevelRow">
         <div class="card-setup-opt selected" data-level="五星">⭐⭐⭐⭐⭐ 五星</div>
         <div class="card-setup-opt" data-level="四星">⭐⭐⭐⭐ 四星</div>
         <div class="card-setup-opt" data-level="三星">⭐⭐⭐ 三星</div>
+        <div class="card-setup-opt" data-level="程序员">💻 程序员英语</div>
         <div class="card-setup-opt" data-level="all">📚 全部</div>
       </div>
     </div>
@@ -269,8 +322,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <div class="card-setup-opt" data-source="forgot">不认识</div>
       </div>
     </div>
-    <div class="count-section">
-      <label>显示数量（上限200）</label>
+    <div class="count-section" id="bcCountWrap">
+      <label>显示数量（上限200，列表模式显示全部）</label>
       <input type="range" id="bcCountSlider" min="10" max="200" value="50" step="10"
              oninput="document.getElementById('bcCountDisplay').textContent=this.value">
       <div class="count-display" id="bcCountDisplay">50</div>
@@ -302,6 +355,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="bc-hint">
       <span class="kbd">←</span> 上一张 &nbsp; <span class="kbd">→</span> 下一张 &nbsp; <span class="kbd">Space</span> 朗读
     </div>
+  </div>
+
+  <!-- List Panel -->
+  <div id="bcListPanel" style="display:none">
+    <button class="back-btn card-back-btn" onclick="exitBrowseCards()">← 返回</button>
+    <div class="bc-list-toolbar">
+      <input class="dict-search" id="bcListSearch" placeholder="搜索单词或释义..." oninput="renderBrowseList()">
+      <span class="bc-list-stat" id="bcListStat"></span>
+    </div>
+    <div class="bc-list-summary" id="bcListSummary"></div>
+    <div class="bc-list-head">
+      <span>#</span><span>等级</span><span>单词</span><span>音标</span><span>释义</span><span style="text-align:center">操作</span>
+    </div>
+    <div class="bc-list-body" id="bcListBody"></div>
   </div>
 
 </div>
@@ -401,14 +468,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </div>
 
 <script src="vocab-compact.js"></script>
+<script src="vocab-programmer.js"></script>
 <script>
 // V is loaded from vocab-compact.js: [[word, phonetic, pos, meaning, level], ...]
-var VOCAB = V;
+// PROGRAMMER_VOCAB is loaded from vocab-programmer.js (程序员英语)
+var VOCAB = V.concat(PROGRAMMER_VOCAB);
 delete V;
+delete PROGRAMMER_VOCAB;
 
 // Level map
-var LV_MAP = {'五星':'lv5','四星':'lv4','三星':'lv3'};
-var LV_CN = {'lv5':'五星','lv4':'四星','lv3':'三星'};
+var LV_MAP = {'五星':'lv5','四星':'lv4','三星':'lv3','程序员':'lvp'};
+var LV_CN = {'lv5':'五星','lv4':'四星','lv3':'三星','lvp':'程序员'};
 
 // ===== State =====
 var STORAGE_KEY = 'vocab3153';
@@ -552,14 +622,14 @@ function selectLevel(el) {
 }
 
 function updateLevelProgress() {
-  var counts = {'五星':0,'四星':0,'三星':0};
-  var learned_counts = {'五星':0,'四星':0,'三星':0};
+  var counts = {'五星':0,'四星':0,'三星':0,'程序员':0};
+  var learned_counts = {'五星':0,'四星':0,'三星':0,'程序员':0};
   for (var i=0;i<VOCAB.length;i++) {
     var lv = VOCAB[i][4];
     counts[lv] = (counts[lv]||0) + 1;
     if (appState.learned[VOCAB[i][0]]) learned_counts[lv] = (learned_counts[lv]||0) + 1;
   }
-  var ids = {'五星':'prog5','四星':'prog4','三星':'prog3'};
+  var ids = {'五星':'prog5','四星':'prog4','三星':'prog3','程序员':'progp'};
   for (var k in ids) {
     var pct = counts[k] ? Math.round(learned_counts[k]/counts[k]*100) : 0;
     document.getElementById(ids[k]).style.width = pct + '%';
@@ -978,11 +1048,23 @@ function searchDict() {
   }
 }
 
-// ===== Browse Card Mode (single card paging) =====
+// ===== Browse Card Mode (single card paging + list) =====
 var bcLevelSel = '五星';
 var bcSourceSel = 'all';
+var bcMode = 'card';
 var bcWords = [];
 var bcIndex = 0;
+
+// Mode option clicks
+document.querySelectorAll('#bcModeRow .card-setup-opt').forEach(function(opt) {
+  opt.addEventListener('click', function() {
+    document.querySelectorAll('#bcModeRow .card-setup-opt').forEach(function(o){o.classList.remove('selected')});
+    opt.classList.add('selected');
+    bcMode = opt.getAttribute('data-mode');
+    var rangeWrap = document.getElementById('bcCountWrap');
+    if (rangeWrap) rangeWrap.style.display = (bcMode === 'list') ? 'none' : 'block';
+  });
+});
 
 // Level option clicks
 document.querySelectorAll('#bcLevelRow .card-setup-opt').forEach(function(opt) {
@@ -1000,9 +1082,8 @@ document.querySelectorAll('#bcSourceRow .card-setup-opt').forEach(function(opt) 
   });
 });
 
-function startBrowseCards() {
-  var count = parseInt(document.getElementById('bcCountSlider').value);
-  var pool = VOCAB;
+function getBrowsePool() {
+  var pool = VOCAB.slice();
   if (bcLevelSel !== 'all') {
     pool = pool.filter(function(w){ return w[4] === bcLevelSel; });
   }
@@ -1011,15 +1092,106 @@ function startBrowseCards() {
   } else if (bcSourceSel === 'forgot') {
     pool = pool.filter(function(w){ return appState.learned[w[0]] && !appState.learned[w[0]].remembered; });
   }
+  return pool;
+}
+
+function startBrowseCards() {
+  var pool = getBrowsePool();
   if (pool.length === 0) { alert('没有符合条件的单词，请调整筛选条件'); return; }
-  shuffle(pool);
-  bcWords = pool.slice(0, count);
-  bcIndex = 0;
 
   document.getElementById('bcSetupPanel').style.display = 'none';
-  document.getElementById('bcBrowsePanel').style.display = 'block';
-  document.getElementById('bcTotal').textContent = bcWords.length;
-  bcShowCard();
+  if (bcMode === 'list') {
+    shuffle(pool);
+    bcWords = pool; // 列表模式显示全部
+    document.getElementById('bcBrowsePanel').style.display = 'none';
+    document.getElementById('bcListPanel').style.display = 'block';
+    document.getElementById('bcListSearch').value = '';
+    renderBrowseList();
+  } else {
+    var count = parseInt(document.getElementById('bcCountSlider').value);
+    shuffle(pool);
+    bcWords = pool.slice(0, count);
+    bcIndex = 0;
+    document.getElementById('bcListPanel').style.display = 'none';
+    document.getElementById('bcBrowsePanel').style.display = 'block';
+    document.getElementById('bcTotal').textContent = bcWords.length;
+    bcShowCard();
+  }
+}
+
+// ===== List rendering =====
+var SPEAK_ICON = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+var OK_ICON = '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+var NO_ICON = '<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+
+function renderBrowseList() {
+  var q = (document.getElementById('bcListSearch').value || '').trim().toLowerCase();
+  var shown = bcWords.filter(function(w){
+    if (!q) return true;
+    return w[0].toLowerCase().indexOf(q) >= 0 || (w[3] || '').toLowerCase().indexOf(q) >= 0;
+  });
+  document.getElementById('bcListStat').innerHTML = '显示 <strong>' + shown.length + '</strong> / ' + bcWords.length + ' 词';
+
+  var ok = 0, no = 0, fresh = 0;
+  for (var i=0;i<bcWords.length;i++) {
+    var rec = appState.learned[bcWords[i][0]];
+    if (!rec) fresh++;
+    else if (rec.remembered) ok++;
+    else no++;
+  }
+  document.getElementById('bcListSummary').innerHTML =
+    '<span>共 <b>' + bcWords.length + '</b> 词</span>' +
+    '<span style="color:var(--success)">认识 <b>' + ok + '</b></span>' +
+    '<span style="color:var(--accent2)">不认识 <b>' + no + '</b></span>' +
+    '<span>未学 <b>' + fresh + '</b></span>';
+
+  var body = document.getElementById('bcListBody');
+  if (shown.length === 0) {
+    body.innerHTML = '<div class="bc-list-empty">没有匹配的单词</div>';
+    return;
+  }
+  var html = '';
+  for (var j=0;j<shown.length;j++) {
+    var w = shown[j];
+    var lvClass = LV_MAP[w[4]] || 'lv3';
+    var rec2 = appState.learned[w[0]];
+    var okOn = rec2 && rec2.remembered ? ' on' : '';
+    var noOn = rec2 && !rec2.remembered ? ' on' : '';
+    var escapedWord = w[0].replace(/'/g, "\\'");
+    var phonetic = w[1] ? '<em>/' + escHtml(w[1]) + '/</em>' : '';
+    html += '<div class="bc-list-row ' + lvClass + '">' +
+      '<span class="bc-li-idx">' + (j+1) + '</span>' +
+      '<span class="bc-li-lv ' + lvClass + '">' + w[4] + '</span>' +
+      '<span class="bc-li-word">' + escHtml(w[0]) + '</span>' +
+      '<span class="bc-li-phonetic">' + phonetic + escHtml(w[2] || '') + '</span>' +
+      '<span class="bc-li-meaning">' + escHtml(w[3] || '') + '</span>' +
+      '<span class="bc-li-actions">' +
+        '<button class="bc-li-btn" onclick="bcSpeakWord(\'' + escapedWord + '\')" title="朗读">' + SPEAK_ICON + '</button>' +
+        '<button class="bc-li-btn mark-ok' + okOn + '" onclick="bcMark(\'' + escapedWord + '\',true)" title="认识">' + OK_ICON + '</button>' +
+        '<button class="bc-li-btn mark-no' + noOn + '" onclick="bcMark(\'' + escapedWord + '\',false)" title="不认识">' + NO_ICON + '</button>' +
+      '</span>' +
+    '</div>';
+  }
+  body.innerHTML = html;
+}
+
+function bcSpeakWord(word) { speakWord(word); }
+
+function bcMark(word, remembered) {
+  if (!appState.learned[word]) {
+    appState.learned[word] = { remembered: remembered, count: 1, lastTime: Date.now() };
+  } else {
+    appState.learned[word].remembered = remembered;
+    appState.learned[word].count = (appState.learned[word].count || 0) + 1;
+    appState.learned[word].lastTime = Date.now();
+  }
+  saveState();
+  updateLevelProgress();
+  renderBrowseList();
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function bcShowCard() {
@@ -1069,14 +1241,16 @@ function exitBrowseCards() {
   bcWords = [];
   bcIndex = 0;
   document.getElementById('bcBrowsePanel').style.display = 'none';
+  document.getElementById('bcListPanel').style.display = 'none';
   document.getElementById('bcSetupPanel').style.display = 'block';
 }
 
-// Keyboard for browse card
+// Keyboard for browse card (card mode only; list mode lets the search box work normally)
 document.addEventListener('keydown', function(e) {
   var page = document.getElementById('page-flashcard');
   if (!page.classList.contains('active')) return;
-  if (bcWords.length === 0) return;
+  if (bcMode !== 'card' || bcWords.length === 0) return;
+  if (document.getElementById('bcBrowsePanel').style.display === 'none') return;
   if (e.code === 'ArrowRight') { e.preventDefault(); bcNext(); }
   else if (e.code === 'ArrowLeft') { e.preventDefault(); bcPrev(); }
   else if (e.code === 'Space') { e.preventDefault(); bcSpeak(); }
