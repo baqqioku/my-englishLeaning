@@ -1,0 +1,28 @@
+{
+  "books": [
+    {
+      "id": "book1",
+      "title": "OPD 链文版（中英对照）",
+      "shortTitle": "OPD 链文版",
+      "source": "1.opd (Chinese English)_链文.pdf",
+      "pages": 128,
+      "pattern": "pages/book1/{n}.jpg"
+    },
+    {
+      "id": "book2",
+      "title": "OPD 牛津词典中对照第三版",
+      "shortTitle": "牛津中对照第三版",
+      "source": "OPD牛津词典中对照第三版@小红书Honey英语练习社.pdf",
+      "pages": 316,
+      "pattern": "pages/book2/{n}.jpg"
+    },
+    {
+      "id": "book3",
+      "title": "English for Everyday Activities（老版）",
+      "shortTitle": "日常活动英语老版",
+      "source": "《赠送资料》English for everyday activities老版.pdf",
+      "pages": 78,
+      "pattern": "pages/book3/{n}.jpg"
+    }
+  ]
+}

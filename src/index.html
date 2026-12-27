@@ -8,16 +8,19 @@
 :root{--bg:#0f0f1a;--bg2:#1a1a2e;--bg3:#252540;--card:#1e1e35;--border:#2d2d50;--text:#e8e8f0;--text2:#a0a0b8;--accent:#6c63ff;--accent2:#ff6584;--success:#4ecdc4;--warning:#ffe66d;--star5:#ff6b6b;--star4:#ffa726;--star3:#66bb6a;--starp:#4ecdc4;--shadow:0 8px 32px rgba(0,0,0,.3)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
-.header{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
-.header-title{font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.header-subtitle{font-size:12px;color:var(--text2);margin-top:2px}
+.header{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-bottom:1px solid var(--border);padding:6px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
+.header-title{font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-subtitle{font-size:11px;color:var(--text2);margin-top:0}
 .header-stats{display:flex;gap:16px;align-items:center}
-.stat-badge{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;color:var(--text2)}
+.stat-badge{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text2)}
 .stat-badge strong{color:var(--accent)}
 .nav-tabs{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 16px;gap:4px}
-.nav-tab{padding:12px 24px;font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none}
+.nav-tab{padding:8px 20px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none}
 .nav-tab:hover{color:var(--text)}
 .nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+body.book-tab-active .header{display:none}
+body.book-tab-active .nav-tabs{padding:0 12px}
+body.book-tab-active .nav-tab{padding:5px 16px;font-size:12px}
 .container{max-width:900px;margin:0 auto;padding:24px}
 .page{display:none}.page.active{display:block}
 .level-selector{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
@@ -209,6 +212,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <button class="nav-tab" data-page="review">复习</button>
   <button class="nav-tab" data-page="dict">词典</button>
   <button class="nav-tab" data-page="settings">设置</button>
+  <button class="nav-tab" data-page="book1">OPD 链文版</button>
+  <button class="nav-tab" data-page="book2">OPD 牛津第三版</button>
+  <button class="nav-tab" data-page="book3">日常活动英语老版</button>
 </div>
 
 <!-- Home -->
@@ -451,6 +457,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 </div>
 </div>
 
+<!-- OPD 链文版 -->
+<div class="page" id="page-book1" style="padding:0;">
+  <iframe id="frame-book1" class="book-iframe" title="OPD 链文版" style="width:100%;height:calc(100vh - 31px);border:none;background:#505050;display:block;"></iframe>
+</div>
+
+<!-- OPD 牛津第三版 -->
+<div class="page" id="page-book2" style="padding:0;">
+  <iframe id="frame-book2" class="book-iframe" title="OPD 牛津词典中对照第三版" style="width:100%;height:calc(100vh - 31px);border:none;background:#505050;display:block;"></iframe>
+</div>
+
+<!-- English for Everyday Activities 老版 -->
+<div class="page" id="page-book3" style="padding:0;">
+  <iframe id="frame-book3" class="book-iframe" title="日常活动英语老版" style="width:100%;height:calc(100vh - 31px);border:none;background:#505050;display:block;"></iframe>
+</div>
+
 <!-- Result Overlay -->
 <div class="result-overlay" id="resultOverlay">
 <div class="result-card">
@@ -609,6 +630,13 @@ document.querySelectorAll('.nav-tab').forEach(function(tab) {
     document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
     document.getElementById('page-' + page).classList.add('active');
     if (page === 'review') renderReviewList();
+    document.body.classList.toggle('book-tab-active', page === 'book1' || page === 'book2' || page === 'book3');
+    if (page === 'book1' || page === 'book2' || page === 'book3') {
+      var frame = document.getElementById('frame-' + page);
+      if (frame && !frame.getAttribute('src')) {
+        frame.src = 'books/index.html?embed=1&book=' + page;
+      }
+    }
   });
 });
 

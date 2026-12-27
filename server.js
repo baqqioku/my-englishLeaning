@@ -28,7 +28,7 @@ for (var name in nets) {
 
 http.createServer(function(req, res) {
   var url = req.url.split('?')[0];
-  if (url === '/') url = '/index.html';
+  if (url === '/' || url.endsWith('/')) url += 'index.html';
   var fp = path.join(DIR, decodeURIComponent(url));
   fs.readFile(fp, function(err, data) {
     if (err) { res.writeHead(404); res.end('Not Found: ' + url); return; }

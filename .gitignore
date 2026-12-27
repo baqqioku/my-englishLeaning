@@ -45,3 +45,7 @@ lerna-debug.log*
 progress.sqlite
 progress.sqlite-*
 sync-server.log
+
+# Generated PDF page images (rebuild via src/books/render_pages.py)
+src/books/pages/
+src/books/thumbs/

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPD 词典翻页阅读器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">📖</span>
+    <div>
+      <div class="brand-title">OPD 词典翻页阅读器</div>
+      <div class="brand-sub">像翻书一样阅读 · 自动记录读到的页数</div>
+    </div>
+  </div>
+  <a class="back-link" href="/">← 返回背单词</a>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist"></nav>
+
+<main class="reader">
+  <div class="stage-outer" id="stage-outer">
+    <aside class="toc-drawer" id="toc-drawer" hidden>
+      <div class="toc-head">
+        <div>
+          <div class="toc-title">目录</div>
+          <div class="toc-sub" id="toc-sub"></div>
+        </div>
+        <button class="btn" id="btn-toc-close" title="收起目录">×</button>
+      </div>
+      <div class="toc-actions">
+        <button class="btn btn-mini" id="btn-toc-expand">全部展开</button>
+        <button class="btn btn-mini" id="btn-toc-collapse">全部收起</button>
+        <span class="toc-count" id="toc-count"></span>
+      </div>
+      <div class="toc-list" id="toc-list"></div>
+    </aside>
+
+    <div class="toc-hotzone" id="toc-hotzone" title="鼠标移到此处展开目录"></div>
+    <div class="page-hit left" id="hit-prev" title="上一页 (滚轮向上 / ←)"><img src="nav-icons/previous_normal.png" alt="上一页"></div>
+    <div class="book-stage" id="book-stage">
+      <div class="book-spread" id="book-spread">
+        <div class="page-side left" id="side-left">
+          <img id="img-left" class="sheet-img" alt="左页">
+        </div>
+        <div class="spine"></div>
+        <div class="page-side right" id="side-right">
+          <img id="img-right" class="sheet-img" alt="右页">
+        </div>
+        <img id="flip-sheet" class="flip-sheet" alt="">
+        <div class="loading" id="loading" hidden>加载中…</div>
+      </div>
+    </div>
+    <div class="page-hit right" id="hit-next" title="下一页 (滚轮向下 / →)"><img src="nav-icons/next_normal.png" alt="下一页"></div>
+    <button class="flip_button_first button" id="shortcut-first" aria-label="First page" tabindex="0" role="button" title="首页 (Home)"><img width="40" height="40" alt="firstButton" src="bottom-icons/slide_firstButton.png"></button>
+    <button class="flip_button_last button" id="shortcut-last" aria-label="Last page" tabindex="0" role="button" title="末页 (End)"><img width="40" height="40" alt="lastButton" src="bottom-icons/slide_lastButton.png"></button>
+  </div>
+
+  <!-- FlipHTML5 原版底部工具栏（原版图标、位置与交互） -->
+  <footer class="bottomBar" id="bottomBar">
+    <div class="bottomLeftBar" id="bottomLeftBar">
+      <div class="button" id="btn-zoom-in" tabindex="0" role="button" aria-label="Zoom In" title="放大 / 缩放工具栏"><img src="bottom-icons/ZoomIn.png" alt=""><span>Zoom In</span></div>
+      <div class="button" id="btn-toc" tabindex="0" role="button" aria-label="Search" title="目录"><img src="bottom-icons/Search.png" alt=""><span>Search</span></div>
+      <div class="button" id="btn-toggle-strip" tabindex="0" role="button" aria-label="Thumbnails" title="缩略图预览"><img src="bottom-icons/Thumbnails.png" alt=""><span>Thumbnails</span></div>
+      <div class="pageNumber"><label for="page-input" class="sr-only">Page number</label><input id="page-input" aria-label="Page number" autocomplete="off" size="8" value=""></div>
+    </div>
+    <div class="bottomRightBar" id="bottomRightBar">
+      <div class="button" id="btn-sound" tabindex="0" role="button" aria-label="Sound On" title="翻页音效开关"><img src="bottom-icons/Sound_On.png" alt=""><span>Sound On</span></div>
+      <div class="button" id="btn-history" tabindex="0" role="button" aria-label="Social Share" title="阅读记录"><img src="bottom-icons/Social_Share.png" alt=""><span>Social Share</span></div>
+      <div class="button" id="btn-fullscreen" tabindex="0" role="button" aria-label="Fullscreen" title="全屏"><img src="bottom-icons/Fullscreen.png" alt=""><span>Fullscreen</span></div>
+    </div>
+  </footer>
+
+  <div class="thumbnail_progress" id="thumbnail-progress">
+    <div class="progressBg" id="progress-bg" title="划过预览内容，点击跳页">
+      <div class="progress" id="progress-bar"><div class="progressBar" id="progress-dot"></div></div>
+    </div>
+  </div>
+  <div class="enterThumb" id="enter-thumb">
+    <div class="thumb leftThumb" id="thumb-left"></div>
+    <div class="thumb rightThumb" id="thumb-right"></div>
+    <div class="titleBox"><p class="title" id="thumb-title"></p></div>
+  </div>
+
+  <section class="filmstrip" id="filmstrip" hidden>
+    <div class="filmstrip-scroll" id="filmstrip-scroll"></div>
+  </section>
+
+  <section class="history-panel" id="history-panel" hidden>
+    <div class="history-head">
+      <h3>阅读记录 <span id="history-book-name"></span></h3>
+      <button class="btn btn-mini btn-danger" id="btn-clear-history">清空本书记录</button>
+    </div>
+    <div class="history-summary" id="history-summary"></div>
+    <ul class="history-list" id="history-list"></ul>
+  </section>
+</main>
+
+<!-- FlipHTML5 原版缩放控制栏 -->
+<div class="zoomControlBar" id="zoom-control-bar" role="toolbar" aria-label="缩放控制">
+  <div class="zoom-slider-group">
+    <button type="button" class="zoom-control-btn" id="zb-zoom-down" aria-label="Zoom Out"><img alt="" src="zoom-icons/ZD.png"></button>
+    <div class="zoom-slider-track" id="zb-slider-track" role="slider" aria-valuemin="100" aria-valuemax="400" tabindex="0">
+      <div class="zoom-slider-fill" id="zb-slider-fill"></div>
+      <div class="zoom-slider-thumb" id="zb-slider-thumb"></div>
+    </div>
+    <button type="button" class="zoom-control-btn" id="zb-zoom-up" aria-label="Zoom In"><img alt="" src="zoom-icons/ZU.png"></button>
+  </div>
+  <button type="button" class="zoom-control-btn" id="zb-reset" aria-label="Reset View"><img alt="" src="zoom-icons/ZO.png"></button>
+  <button type="button" class="zoom-control-btn" id="zb-prev" aria-label="Previous Page"><img alt="" src="zoom-icons/PR.png"></button>
+  <button type="button" class="zoom-control-btn" id="zb-next" aria-label="Next Page"><img alt="" src="zoom-icons/NE.png"></button>
+  <button type="button" class="zoom-control-btn" id="zb-move-mode" aria-label="Lens Mode"><img alt="" src="zoom-icons/moveByPos.png"></button>
+  <button type="button" class="zoom-control-btn" id="zb-close" aria-label="Exit"><img alt="" src="zoom-icons/zoom_close.png"></button>
+</div>
+<div class="zoom-slider-bubble" id="zoom-slider-bubble"><span class="zoom-slider-bubble-text" id="zoom-slider-bubble-text">1x</span><i class="zoom-slider-bubble-arrow"></i></div>
+<div class="zoom-shortcut-tip" id="zoom-shortcut-tip" role="status" aria-live="polite">Press Ctrl and scroll to zoom in or out.</div>
+
+<script src="toc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
