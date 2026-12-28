@@ -215,6 +215,7 @@ body.book-tab-active .nav-tab{padding:5px 16px;font-size:12px}
   <button class="nav-tab" data-page="book1">OPD 链文版</button>
   <button class="nav-tab" data-page="book2">OPD 牛津第三版</button>
   <button class="nav-tab" data-page="book3">日常活动英语老版</button>
+  <button class="nav-tab" data-page="book4">雅思口语题库</button>
 </div>
 
 <!-- Home -->
@@ -472,6 +473,11 @@ body.book-tab-active .nav-tab{padding:5px 16px;font-size:12px}
   <iframe id="frame-book3" class="book-iframe" title="日常活动英语老版" style="width:100%;height:calc(100vh - 31px);border:none;background:#505050;display:block;"></iframe>
 </div>
 
+<!-- 北京环球 2024 年 1-4 月口语题库（答案版） -->
+<div class="page" id="page-book4" style="padding:0;">
+  <iframe id="frame-book4" class="book-iframe" title="雅思口语题库" style="width:100%;height:calc(100vh - 31px);border:none;background:#505050;display:block;"></iframe>
+</div>
+
 <!-- Result Overlay -->
 <div class="result-overlay" id="resultOverlay">
 <div class="result-card">
@@ -630,8 +636,9 @@ document.querySelectorAll('.nav-tab').forEach(function(tab) {
     document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
     document.getElementById('page-' + page).classList.add('active');
     if (page === 'review') renderReviewList();
-    document.body.classList.toggle('book-tab-active', page === 'book1' || page === 'book2' || page === 'book3');
-    if (page === 'book1' || page === 'book2' || page === 'book3') {
+    var isBook = page.indexOf('book') === 0;
+    document.body.classList.toggle('book-tab-active', isBook);
+    if (isBook) {
       var frame = document.getElementById('frame-' + page);
       if (frame && !frame.getAttribute('src')) {
         frame.src = 'books/index.html?embed=1&book=' + page;

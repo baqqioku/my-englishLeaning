@@ -47,5 +47,8 @@ progress.sqlite-*
 sync-server.log
 
 # Generated PDF page images (rebuild via src/books/render_pages.py)
-src/books/pages/
-src/books/thumbs/
+# book4 (口语题库) 的页面图与缩略图按要求随代码提交到 GitHub
+src/books/pages/*
+!src/books/pages/book4/
+src/books/thumbs/*
+!src/books/thumbs/book4/

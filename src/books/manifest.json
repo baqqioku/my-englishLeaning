@@ -23,6 +23,15 @@
       "source": "《赠送资料》English for everyday activities老版.pdf",
       "pages": 78,
       "pattern": "pages/book3/{n}.jpg"
+    },
+    {
+      "id": "book4",
+      "title": "北京环球 2024 年 1-4 月口语题库（答案版）",
+      "shortTitle": "雅思口语题库",
+      "source": "【答案版】北京环球2024年1-4月【保留题】口语题库.pdf",
+      "pages": 52,
+      "pattern": "pages/book4/{n}.jpg",
+      "text": "text/book4.txt"
     }
   ]
 }
