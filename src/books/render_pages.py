@@ -29,6 +29,8 @@ BOOKS = [
         "pdf": "/Users/guoheng/Downloads/【答案版】北京环球2024年1-4月【保留题】口语题库.pdf",
         "scale": 1.5,
         "quality": 85,
+        # PDF text body lives at y=72.7..769.3; strip repeating header (47..68) and footer (807..816).
+        "clip": (0, 68, 595.3, 782),
     },
 ]
 
@@ -50,7 +52,9 @@ def render_book(book):
         thumb = os.path.join(thumb_out, f"{i + 1:03d}.jpg")
         if os.path.exists(target) and os.path.getsize(target) > 1000 and os.path.exists(thumb):
             continue
-        pix = doc[i].get_pixmap(matrix=pymupdf.Matrix(book["scale"], book["scale"]), alpha=False)
+        matrix = pymupdf.Matrix(book["scale"], book["scale"])
+        clip = pymupdf.Rect(*book["clip"]) if "clip" in book else None
+        pix = doc[i].get_pixmap(matrix=matrix, clip=clip, alpha=False)
         img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
         img.save(target, "JPEG", quality=book["quality"], optimize=True)
         h = max(1, round(THUMB_WIDTH * img.height / img.width))
