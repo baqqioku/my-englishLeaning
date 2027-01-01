@@ -180,6 +180,7 @@
     el.stage.style.marginTop = Math.max(0, Math.round((availH - h) / 2)) + 'px';
     el.bookSpread.classList.toggle('single-left', pair[1] == null);
     el.bookSpread.classList.toggle('single-right', pair[0] == null);
+    relayoutTextLayers();
   }
 
   /* 翻页音效：真实纸张翻页音频，失败时回退 Web Audio 合成 */
@@ -282,11 +283,42 @@
     else { img.src = pageUrl(book, page); img.style.visibility = 'visible'; }
   }
 
-  /* 可选中文字层：按行叠加透明文本，位置与图片像素一一对应 */
+  /* 可选中文字层：按行叠加透明文本，位置与图片像素一一对应；用字号+字距贴合，不用 transform，避免选区高亮扭曲 */
   var ocrCache = Object.create(null);
+  function layoutTextLayer(layer) {
+    var lines = layer._ocrLines;
+    if (!lines || !layer.children.length) return;
+    var W = layer.clientWidth, H = layer.clientHeight;
+    if (W <= 0 || H <= 0) return;
+    Array.prototype.forEach.call(layer.children, function (span, i) {
+      var r = lines[i];
+      if (!r) return;
+      var fs = H * r[3] / 1000;
+      var want = W * r[2] / 1000;
+      span.style.fontSize = fs.toFixed(2) + 'px';
+      span.style.letterSpacing = '0px';
+      span.style.width = 'auto';
+      var nat = span.scrollWidth;
+      if (nat > 0 && want > 0) {
+        fs = Math.max(H * 0.004, Math.min(fs * 1.05, fs * want / nat));
+        span.style.fontSize = fs.toFixed(2) + 'px';
+        span.style.width = 'auto';
+        nat = span.scrollWidth;
+        var ls = (want - nat) / Math.max(1, r[4].length - 1);
+        ls = Math.max(-fs * 0.08, Math.min(fs * 0.15, ls));
+        span.style.letterSpacing = ls.toFixed(2) + 'px';
+      }
+      span.style.width = (r[2] / 10) + '%';
+    });
+  }
+  function relayoutTextLayers() {
+    layoutTextLayer(el.textLeft);
+    layoutTextLayer(el.textRight);
+  }
   function setTextLayer(layer, book, page) {
     var key = book.id + ':' + page;
     layer.dataset.key = key;
+    layer._ocrLines = null;
     if (page == null) { layer.textContent = ''; return; }
     var url = 'ocr/' + book.id + '/' + String(page).padStart(3, '0') + '.json';
     var render = function (lines) {
@@ -299,22 +331,13 @@
         span.style.top = (r[1] / 10) + '%';
         span.style.width = (r[2] / 10) + '%';
         span.style.height = (r[3] / 10) + '%';
-        span.style.fontSize = (r[3] / 10) + 'cqh';
         span.textContent = r[4];
         frag.appendChild(span);
       });
       layer.textContent = '';
       layer.appendChild(frag);
-      var targetW = layer.clientWidth;
-      if (targetW > 0) {
-        Array.prototype.forEach.call(layer.children, function (span, i) {
-          var nat = span.scrollWidth;
-          var want = targetW * lines[i][2] / 1000;
-          if (nat > 0 && want > 0) {
-            span.style.transform = 'scaleX(' + Math.max(0.4, Math.min(2.5, want / nat)).toFixed(3) + ')';
-          }
-        });
-      }
+      layer._ocrLines = lines;
+      layoutTextLayer(layer);
     };
     if (ocrCache[url]) { render(ocrCache[url]); return; }
     layer.textContent = '';
