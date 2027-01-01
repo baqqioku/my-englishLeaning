@@ -63,6 +63,8 @@
     bookSpread: document.getElementById('book-spread'),
     imgLeft: document.getElementById('img-left'),
     imgRight: document.getElementById('img-right'),
+    textLeft: document.getElementById('text-left'),
+    textRight: document.getElementById('text-right'),
     flipSheet: document.getElementById('flip-sheet'),
     loading: document.getElementById('loading'),
     hitPrev: document.getElementById('hit-prev'),
@@ -280,6 +282,47 @@
     else { img.src = pageUrl(book, page); img.style.visibility = 'visible'; }
   }
 
+  /* 可选中文字层：按行叠加透明文本，位置与图片像素一一对应 */
+  var ocrCache = Object.create(null);
+  function setTextLayer(layer, book, page) {
+    var key = book.id + ':' + page;
+    layer.dataset.key = key;
+    if (page == null) { layer.textContent = ''; return; }
+    var url = 'ocr/' + book.id + '/' + String(page).padStart(3, '0') + '.json';
+    var render = function (lines) {
+      if (layer.dataset.key !== key) return;
+      var frag = document.createDocumentFragment();
+      lines.forEach(function (r) {
+        var span = document.createElement('span');
+        span.className = 'ocr-line';
+        span.style.left = (r[0] / 10) + '%';
+        span.style.top = (r[1] / 10) + '%';
+        span.style.width = (r[2] / 10) + '%';
+        span.style.height = (r[3] / 10) + '%';
+        span.style.fontSize = (r[3] / 10) + 'cqh';
+        span.textContent = r[4];
+        frag.appendChild(span);
+      });
+      layer.textContent = '';
+      layer.appendChild(frag);
+      var targetW = layer.clientWidth;
+      if (targetW > 0) {
+        Array.prototype.forEach.call(layer.children, function (span, i) {
+          var nat = span.scrollWidth;
+          var want = targetW * lines[i][2] / 1000;
+          if (nat > 0 && want > 0) {
+            span.style.transform = 'scaleX(' + Math.max(0.4, Math.min(2.5, want / nat)).toFixed(3) + ')';
+          }
+        });
+      }
+    };
+    if (ocrCache[url]) { render(ocrCache[url]); return; }
+    layer.textContent = '';
+    fetch(url).then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (lines) { ocrCache[url] = lines; render(lines); })
+      .catch(function () {});
+  }
+
   function preload(book, idx) {
     [idx - 1, idx + 1].forEach(function (i) {
       var s = spreads[i];
@@ -329,6 +372,8 @@
     highlightToc(page);
 
     el.loading.hidden = false;
+    setTextLayer(el.textLeft, book, newPair[0]);
+    setTextLayer(el.textRight, book, newPair[1]);
     var pairs = [[el.imgLeft, newPair[0]], [el.imgRight, newPair[1]]];
     var pending = 0;
     pairs.forEach(function (item) {
@@ -964,7 +1009,7 @@
     var dragging = false, dragFlip = false, sx = 0, sy = 0, sl = 0, st = 0;
     el.outer.addEventListener('mousedown', function (e) {
       if (e.button !== 0 || moveByMousePosition || sliderDragging) return;
-      if (e.target && e.target.closest && e.target.closest('#toc-drawer, .page-hit, .shortcut-corner')) return;
+      if (e.target && e.target.closest && e.target.closest('#toc-drawer, .page-hit, .shortcut-corner, .ocr-line')) return;
       sx = e.clientX; sy = e.clientY;
       sl = el.outer.scrollLeft; st = el.outer.scrollTop;
       if (zoomMode || zoomFactor > DEFAULT_ZOOM + 1e-6) {
@@ -1051,6 +1096,7 @@
           tocChapters: el.tocList.querySelectorAll('.toc-chapter').length,
           tocItems: el.tocList.querySelectorAll('.toc-item').length,
           leftSrc: el.imgLeft.getAttribute('src'), rightSrc: el.imgRight.getAttribute('src'),
+          textLeftLines: el.textLeft.children.length, textRightLines: el.textRight.children.length,
           soundState: { paused: soundEl.paused, currentTime: soundEl.currentTime, duration: soundEl.duration, readyState: soundEl.readyState },
           stripVisible: getComputedStyle(el.strip).display !== 'none',
           toggleVisible: getComputedStyle(el.stripToggle).display !== 'none',

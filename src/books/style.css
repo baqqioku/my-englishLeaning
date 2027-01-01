@@ -290,6 +290,31 @@ body.zoomed .book-spread.no-anim { transition: none; }
   user-select: none;
   -webkit-user-drag: none;
 }
+/* 透明 OCR 文字层：与图片坐标一一对应，支持双击选词与拖选复制 */
+.text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+}
+.ocr-line {
+  position: absolute;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+  color: transparent;
+  white-space: pre;
+  line-height: 1;
+  transform-origin: left top;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.ocr-line::selection, .ocr-line::-moz-selection {
+  background: rgba(70, 150, 255, .34);
+  color: transparent;
+}
 .spine {
   position: absolute;
   left: 50%;
