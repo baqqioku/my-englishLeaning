@@ -310,9 +310,27 @@ body.zoomed .book-spread.no-anim { transition: none; }
   letter-spacing: 0;
   font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.ocr-line::selection, .ocr-line::-moz-selection {
-  background: rgba(70, 150, 255, .30);
+/* 选区不用色块盖住扫描图片文字；Chrome 不能与 ::-moz-selection 写在同一选择器列表中，否则整条规则被丢弃 */
+.ocr-line::selection {
+  background-color: rgba(255, 255, 255, 0.02);
   color: transparent;
+}
+.ocr-line::-moz-selection {
+  background: transparent;
+  color: transparent;
+}
+.sel-underline-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sel-underline {
+  position: absolute;
+  height: 1.5px;
+  background: rgba(40, 130, 255, .85);
+  border-radius: 1px;
 }
 .spine {
   position: absolute;

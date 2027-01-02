@@ -66,6 +66,7 @@
     textLeft: document.getElementById('text-left'),
     textRight: document.getElementById('text-right'),
     flipSheet: document.getElementById('flip-sheet'),
+    selUnderline: document.getElementById('sel-underline-layer'),
     loading: document.getElementById('loading'),
     hitPrev: document.getElementById('hit-prev'),
     hitNext: document.getElementById('hit-next'),
@@ -181,6 +182,33 @@
     el.bookSpread.classList.toggle('single-left', pair[1] == null);
     el.bookSpread.classList.toggle('single-right', pair[0] == null);
     relayoutTextLayers();
+    updateSelectionUnderline();
+  }
+
+  /* 选中状态用独立细下划线标示，不叠加任何色块盖住图片文字 */
+  var selRaf = 0;
+  function updateSelectionUnderline() {
+    var layer = el.selUnderline;
+    if (!layer) return;
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount || !sel.toString()) { layer.textContent = ''; return; }
+    var range = sel.getRangeAt(0);
+    if (!el.bookSpread.contains(range.commonAncestorContainer)) { layer.textContent = ''; return; }
+    var root = el.bookSpread.getBoundingClientRect();
+    var rects = range.getClientRects();
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < rects.length; i++) {
+      var r = rects[i];
+      if (r.width < 2 || r.height < 2) continue;
+      var d = document.createElement('div');
+      d.className = 'sel-underline';
+      d.style.left = (r.left - root.left) + 'px';
+      d.style.top = (r.bottom - root.top - 1) + 'px';
+      d.style.width = r.width + 'px';
+      frag.appendChild(d);
+    }
+    layer.textContent = '';
+    layer.appendChild(frag);
   }
 
   /* 翻页音效：真实纸张翻页音频，失败时回退 Web Audio 合成 */
@@ -1091,6 +1119,11 @@
     if (embed && lockedBook && getBook(lockedBook)) activeId = lockedBook;
     if (!getBook(activeId)) activeId = books[0].id;
     spreads = buildSpreads(getBook(activeId).pages);
+
+    document.addEventListener('selectionchange', function () {
+      if (selRaf) return;
+      selRaf = requestAnimationFrame(function () { selRaf = 0; updateSelectionUnderline(); });
+    });
 
     updateSoundBtn();
     renderTabs();
