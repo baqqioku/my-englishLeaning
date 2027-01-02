@@ -67,6 +67,7 @@
     textRight: document.getElementById('text-right'),
     flipSheet: document.getElementById('flip-sheet'),
     selUnderline: document.getElementById('sel-underline-layer'),
+    selCopyBtn: document.getElementById('sel-copy-btn'),
     loading: document.getElementById('loading'),
     hitPrev: document.getElementById('hit-prev'),
     hitNext: document.getElementById('hit-next'),
@@ -191,9 +192,9 @@
     var layer = el.selUnderline;
     if (!layer) return;
     var sel = window.getSelection();
-    if (!sel || !sel.rangeCount || !sel.toString()) { layer.textContent = ''; return; }
+    if (!sel || !sel.rangeCount || !sel.toString()) { layer.textContent = ''; if (el.selCopyBtn) el.selCopyBtn.hidden = true; return; }
     var range = sel.getRangeAt(0);
-    if (!el.bookSpread.contains(range.commonAncestorContainer)) { layer.textContent = ''; return; }
+    if (!el.bookSpread.contains(range.commonAncestorContainer)) { layer.textContent = ''; if (el.selCopyBtn) el.selCopyBtn.hidden = true; return; }
     var root = el.bookSpread.getBoundingClientRect();
     var rects = range.getClientRects();
     var frag = document.createDocumentFragment();
@@ -209,6 +210,62 @@
     }
     layer.textContent = '';
     layer.appendChild(frag);
+    updateCopyButton(range, rects);
+  }
+
+  /* 选中文本按 OCR 行换行整理，避免跨行直接粘连成错误单词 */
+  function selectedTextOfLine(line, range) {
+    var lr = document.createRange();
+    lr.selectNodeContents(line);
+    if (range.compareBoundaryPoints(Range.END_TO_START, lr) >= 0 ||
+        range.compareBoundaryPoints(Range.START_TO_END, lr) <= 0) return '';
+    var r = range.cloneRange();
+    if (r.compareBoundaryPoints(Range.START_TO_START, lr) < 0) r.setStart(lr.startContainer, lr.startOffset);
+    if (r.compareBoundaryPoints(Range.END_TO_END, lr) > 0) r.setEnd(lr.endContainer, lr.endOffset);
+    return (r.toString() || '').replace(/\s+$/, '');
+  }
+  function buildOcrCopyText() {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount || !sel.toString().trim()) return '';
+    var range = sel.getRangeAt(0);
+    if (!el.bookSpread.contains(range.commonAncestorContainer)) return '';
+    var lines = el.bookSpread.querySelectorAll('.ocr-line');
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var t = selectedTextOfLine(lines[i], range);
+      if (t) out.push(t);
+    }
+    return out.join('\n');
+  }
+  function updateCopyButton(range, rects) {
+    var btn = el.selCopyBtn;
+    if (!btn) return;
+    var text = buildOcrCopyText();
+    if (!text || !rects || !rects.length) { btn.hidden = true; return; }
+    var r = rects[rects.length - 1];
+    btn.textContent = '复制';
+    btn.hidden = false;
+    btn.style.left = Math.max(8, Math.min(window.innerWidth - 76, r.right - 56)) + 'px';
+    btn.style.top = Math.max(8, Math.min(window.innerHeight - 72, r.bottom + 8)) + 'px';
+  }
+  function copyTextToClipboard(text) {
+    if (!text) return;
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(fallback);
+    } else fallback();
+    if (el.selCopyBtn) {
+      el.selCopyBtn.textContent = '已复制';
+      setTimeout(function () { if (el.selCopyBtn) el.selCopyBtn.hidden = true; }, 900);
+    }
   }
 
   /* 翻页音效：真实纸张翻页音频，失败时回退 Web Audio 合成 */
@@ -930,6 +987,23 @@
   function goToLast() { goToSpread(spreads.length - 1, 'next'); }
 
   function bindEvents() {
+    document.addEventListener('copy', function (e) {
+      var text = buildOcrCopyText();
+      if (!text || !e.clipboardData) return;
+      e.preventDefault();
+      e.clipboardData.setData('text/plain', text);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || (e.key || '').toLowerCase() !== 'c') return;
+      var text = buildOcrCopyText();
+      if (!text) return;
+      e.preventDefault();
+      copyTextToClipboard(text);
+    }, true);
+    if (el.selCopyBtn) {
+      el.selCopyBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      el.selCopyBtn.addEventListener('click', function () { copyTextToClipboard(buildOcrCopyText()); });
+    }
     window.addEventListener('resize', function () { layoutStage(); positionProgressDot(); if (zoomMode) positionZoomBar(); });
     el.hitPrev.addEventListener('click', function () { goToSpread(spreadIndex - 1, 'prev'); });
     el.hitNext.addEventListener('click', function () { goToSpread(spreadIndex + 1, 'next'); });
@@ -1060,7 +1134,7 @@
     var dragging = false, dragFlip = false, sx = 0, sy = 0, sl = 0, st = 0;
     el.outer.addEventListener('mousedown', function (e) {
       if (e.button !== 0 || moveByMousePosition || sliderDragging) return;
-      if (e.target && e.target.closest && e.target.closest('#toc-drawer, .page-hit, .shortcut-corner, .ocr-line')) return;
+      if (e.target && e.target.closest && e.target.closest('#toc-drawer, .page-hit, .shortcut-corner, .ocr-line, .sel-copy-btn')) return;
       sx = e.clientX; sy = e.clientY;
       sl = el.outer.scrollLeft; st = el.outer.scrollTop;
       if (zoomMode || zoomFactor > DEFAULT_ZOOM + 1e-6) {
